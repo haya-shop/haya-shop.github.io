@@ -6,85 +6,97 @@
 <title>Haya__ ドキュメント</title>
 <meta name="description" content="VRChat向けツール・ギミックのショップ「Haya__」の公式ドキュメント。各製品の導入手順と使い方。">
 <link rel="stylesheet" href="style.css">
+<script src="./search-index.js" defer></script>
+<script src="./app.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="./">Haya__</a>
-    <nav class="header-nav">
+    <a class="logo" href="./">Haya__</a><span class="header-label">DOCUMENTATION</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
       <a href="nurikasane/">ぬりかさね</a>
       <a href="mojideco/">MojiDeco Studio</a>
-      <a href="https://haya-shop.booth.pm/">BOOTH</a>
-      <a href="https://x.com/Haya__shop">X</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
     </nav>
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
   <section class="hero">
-    <h1>Haya__</h1>
-    <p class="tagline">めんどくさい改変を、簡単に。</p>
+<div class="hero-copy"><p class="eyebrow">HAYA__ / CREATOR’S GUIDE</p><h1>めんどくさい改変を、<br><span>簡単に。</span></h1>
+    
     <p class="sub">VRChat向けのツール・ギミック・小物を作っています。<br>
     ここは各製品の導入手順と使い方のドキュメントです。</p>
-    <div class="palette-line"></div>
+    
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTHショップへ</a>
+      <a class="btn btn-ghost" href="#docs">ドキュメントを見る</a>
+    </div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="art-label">MAKE IT YOURS.</div><div class="art-disc"></div><div class="art-type">Aa<span>あ</span></div><div class="art-caption">COLOR · TYPE · CREATE</div></div>
   </section>
 
-  <h2>ドキュメント</h2>
+  <div class="section-heading"><p class="eyebrow">START CREATING</p><h2 id="docs">ドキュメント</h2><p>使いたいツールを選んで、はじめましょう。</p></div>
   <div class="card-grid">
-    <a class="card" href="nurikasane/">
+    <a class="card accent-hayamizu" href="nurikasane/">
       <span class="badge">Unity Editor拡張</span>
-      <h3>ぬりかさね / Nurikasane!</h3>
+      <div class="product-art paint-art" aria-hidden="true"><span></span><i></i><b>ぬりかさね</b></div><h3>ぬりかさね / Nurikasane!</h3>
       <p>3Dで直接塗れる・グラデも作れるマスク作成ツール。導入手順と使い方。</p>
+      <span class="more">ドキュメントを読む</span>
     </a>
-    <a class="card" href="mojideco/">
+    <a class="card accent-palette" href="mojideco/">
       <span class="badge">Unity Editor拡張</span>
-      <h3>MojiDeco Studio</h3>
+      <div class="product-art type-art" aria-hidden="true"><span>Aa</span><b>文字を、カタチに。</b></div><h3>MojiDeco Studio</h3>
       <p>フォント＆透過PNGで作れる文字アクセサリー生成ツール。導入手順と使い方。</p>
+      <span class="more">ドキュメントを読む</span>
     </a>
   </div>
 
-  <h2>その他の製品</h2>
-  <p>購入・詳細は <a href="https://haya-shop.booth.pm/">BOOTHショップ</a> へ。</p>
+  <section class="catalog"><p class="eyebrow">MORE FROM HAYA__</p><h2>その他の製品</h2>
+  <p>購入・詳細は <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTHショップ</a> へ。</p>
 
   <h3>アバター改変ツール</h3>
   <ul class="product-list">
-    <li><span>dopadopa</span><span class="desc">虹色マテリアル生成ツール（lilToon対応）</span></li>
+    <li><span class="name">dopadopa</span><span class="desc">虹色マテリアル生成ツール（lilToon対応）</span></li>
   </ul>
 
   <h3>アバターギミック</h3>
   <ul class="product-list">
-    <li><span>エクペン</span><span class="desc">エク専用・タクトで空に描けるペン</span></li>
-    <li><span>エクのタクト拡張魔法集</span><span class="desc">火力高め・風圧強め・泡多めの魔法セット</span></li>
-    <li><span>自分にだけ服とかを見せないツール</span><span class="desc"></span></li>
+    <li><span class="name">エクペン</span><span class="desc">エク専用・タクトで空に描けるペン</span></li>
+    <li><span class="name">エクのタクト拡張魔法集</span><span class="desc">火力高め・風圧強め・泡多めの魔法セット</span></li>
+    <li><span class="name">自分にだけ服とかを見せないツール</span><span class="desc"></span></li>
   </ul>
 
   <h3>ワールドギミック</h3>
   <ul class="product-list">
-    <li><span>SkyMirror Studio</span><span class="desc">Skyboxを無限の鏡面海に変えるワールド用ツール</span></li>
-    <li><span>HAYA Room Privacy</span><span class="desc">部屋をのぞかれないようにするギミック</span></li>
-    <li><span>部屋の外の音をだけを消すギミック</span><span class="desc">防音系</span></li>
-    <li><span>Door Lock System</span><span class="desc">施錠・解錠</span></li>
-    <li><span>SoraFlux</span><span class="desc">スカイボックス</span></li>
+    <li><span class="name">SkyMirror Studio</span><span class="desc">Skyboxを無限の鏡面海に変えるワールド用ツール</span></li>
+    <li><span class="name">HAYA Room Privacy</span><span class="desc">部屋をのぞかれないようにするギミック</span></li>
+    <li><span class="name">部屋の外の音をだけを消すギミック</span><span class="desc">防音系</span></li>
+    <li><span class="name">Door Lock System</span><span class="desc">施錠・解錠</span></li>
+    <li><span class="name">SoraFlux</span><span class="desc">スカイボックス</span></li>
   </ul>
 
   <h3>アバター用小物</h3>
   <ul class="product-list">
-    <li><span>Simple Rune Ring</span><span class="desc"></span></li>
-    <li><span>秘めた夜明け ─ ルーンペアリング</span><span class="desc"></span></li>
+    <li><span class="name">Simple Rune Ring</span><span class="desc"></span></li>
+    <li><span class="name">秘めた夜明け ─ ルーンペアリング</span><span class="desc"></span></li>
   </ul>
 
-</main>
+</section></main>
 
 <footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
   <div class="links">
-    <a href="https://haya-shop.booth.pm/">BOOTH</a>
-    <a href="https://x.com/Haya__shop">X（ショップ）</a>
-    <a href="https://x.com/haya__vrc">X（個人）</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+    <a href="https://x.com/haya__vrc" target="_blank" rel="noopener">X（個人）</a>
   </div>
   <p>© Haya__</p>
 </footer>
 
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
 </body>
 </html>
