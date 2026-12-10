@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぬりかさね / Nurikasane! — Haya__ ドキュメント</title>
+<meta name="description" content="ぬりかさね / Nurikasane! は、3Dで直接塗れる・グラデも作れるVRChat向けマスク作成ツールです。導入手順と使い方。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a>
+    <nav class="header-nav">
+      <a href="./">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/">BOOTH</a>
+      <a href="https://x.com/Haya__shop">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container doc">
+
+  <h1>ぬりかさね / Nurikasane!</h1>
+  <p class="lead">3Dで直接塗れる・グラデも作れるマスク作成ツール</p>
+
+  <p>アバター改変で使うマスクテクスチャを、Unityの中で直接作れるEditor拡張です。
+  UVキャンバスに塗るのはもちろん、モデルの3D表示の上から直接塗ることもできます。
+  グラデーション生成や、継ぎ目のにじみを防ぐUV境界補正など、
+  「出したマスクが実物で破綻しない」ための仕組みを揃えています。</p>
+
+  <h2>できること</h2>
+  <ul>
+    <li><strong>3D直接ペイント</strong> — モデルを見ながら、その場に塗れます</li>
+    <li><strong>UVキャンバスペイント</strong> — 従来どおりUV上で塗ることもできます</li>
+    <li><strong>グラデーション生成</strong> — 直線／放射状／3D方向／3D球状の4方式、多点ストップ対応</li>
+    <li><strong>UV境界補正</strong> — 出力時に境界を補正して、ミップマップによる継ぎ目のにじみを防ぎます</li>
+    <li><strong>プレビュー</strong> — 確定前に結果を確認でき、二重適用の心配がありません</li>
+  </ul>
+
+  <h2>動作環境</h2>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>対応OS</td><td>Windows（macOS / Linux は未検証）</td></tr>
+    <tr><td>配布形式</td><td>VPM（VCC / ALCOM で導入・更新）</td></tr>
+    <!-- 要確認: 対応Unityバージョン -->
+  </table>
+
+  <h2>導入手順</h2>
+  <ol>
+    <li>BOOTHで購入し、ダウンロードしたZIPを解凍します</li>
+    <li>ZIP内の <code>Setup</code> を実行します（購入者登録と、VPMリポジトリの案内が行われます）</li>
+    <li>VCC / ALCOM でプロジェクトを開き、パッケージ一覧から「ぬりかさね」を追加します</li>
+    <li>Unityでプロジェクトを開くと、ツールが使えるようになります</li>
+  </ol>
+  <div class="note">
+    <p>更新はVCC / ALCOMから行えます。ZIPを取り直す必要はありません。</p>
+  </div>
+
+  <h2>通常版と支援版</h2>
+  <table>
+    <tr><th></th><th>通常版</th><th>支援版</th></tr>
+    <tr><td>マスク作成の基本機能</td><td>○</td><td>○</td></tr>
+    <tr><td>ベータ機能の先行体験</td><td>—</td><td>○</td></tr>
+  </table>
+  <p>支援版は、開発中のベータ機能を先に触れる版です。
+  ベータ機能は、安定したら通常版へ昇格する場合があります。</p>
+
+  <h2>よくある質問</h2>
+  <h3>支援版にしたら、通常版も必要ですか？</h3>
+  <p>支援版の導入時に通常版も一緒に導入されます。別途購入する必要はありません。
+  （通常版と支援版は同じバージョンで揃えてください）</p>
+  <h3>作ったマスクは商用利用できますか？</h3>
+  <!-- 要確認: 利用規約の文面 -->
+  <p>利用規約はBOOTHの商品ページをご確認ください。</p>
+  <h3>うまく動かない時は？</h3>
+  <p>BOOTHのメッセージからお問い合わせください。その際、Unityのバージョンと、
+  何をした時にどうなったかを書いてもらえると助かります。</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/">BOOTH</a>
+    <a href="https://x.com/Haya__shop">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+</body>
+</html>
