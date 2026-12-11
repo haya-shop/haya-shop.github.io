@@ -1,4 +1,20 @@
 (() => {
+ const saved=localStorage.getItem('haya-theme');
+ if(saved)document.documentElement.dataset.theme=saved;
+ document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.theme-toggle');if(!btn)return;
+  const isDark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const label=()=>{btn.textContent=isDark()?'ライト':'ダーク';btn.setAttribute('aria-label',isDark()?'ライトモードに切り替え':'ダークモードに切り替え');};
+  label();
+  btn.addEventListener('click',()=>{
+   const next=isDark()?'light':'dark';
+   document.documentElement.dataset.theme=next;
+   localStorage.setItem('haya-theme',next);
+   label();
+  });
+ });
+})();
+(() => {
  const root=new URL('./',document.currentScript.src),menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.header-nav'),media=matchMedia('(max-width: 720px)');
  const sync=()=>{nav.classList.toggle('is-collapsed',media.matches);menu.setAttribute('aria-expanded',String(!media.matches));menu.hidden=!media.matches;};sync();media.addEventListener('change',sync);
  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-collapsed',!open);});
