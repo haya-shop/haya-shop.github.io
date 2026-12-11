@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋の外の音をだけを消すギミック — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="部屋の外の音をだけを消すギミックの導入方法。Toolsから入れる場合とPrefabで入れる場合。">
+<link rel="canonical" href="https://haya-shop.github.io/room-audio-mute/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="部屋の外の音をだけを消すギミック — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="部屋の外の音をだけを消すギミックの導入方法。Toolsから入れる場合とPrefabで入れる場合。">
+<meta property="og:url" content="https://haya-shop.github.io/room-audio-mute/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script src="../search-index.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="../nurikasane/">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">部屋の外の音をだけを消すギミック</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#install-tools">Toolsから入れる場合</a></li>
+      <li><a href="#install-prefab">Prefabで入れる場合</a></li>
+      <li><a href="#notes">制限・注意</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">WORLD GIMMICK / GUIDE</p>
+    <h1>部屋の外の音をだけを消すギミック</h1>
+    <p class="lead">部屋の外の音源を、部屋の中では消すワールド用ギミック</p>
+
+    <p>部屋の外にある音源（動画プレイヤー等）の音を、部屋の中では消すワールド用ギミックです。</p>
+
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>価格</td><td>¥0</td></tr>
+    </table>
+    <p class="purchase"><a class="btn btn-primary" href="https://haya-shop.booth.pm/items/9104090" target="_blank" rel="noopener">BOOTHで入手する（無料）</a></p>
+
+    <h2 id="install-tools">Toolsから入れる場合</h2>
+    <ol>
+      <li>Worlds SDK/UdonSharp導入済みのUnityプロジェクトへ「RoomeOutsideAudioMute.unitypackage」をインポートします</li>
+      <li>メニュー <code>Tools → haya → Room Audio → かんたん導入</code> を開きます</li>
+      <li>Hierarchyで消したい外の音源（動画プレイヤー等）のオブジェクトを選び、「選択したオブジェクトから音源を追加」を押します。子の音源も一覧に入るので、不要なものは削除してください</li>
+      <li>「このシーンに導入」を押します</li>
+      <li>作成された子の「部屋の範囲」を選択し、Box ColliderのEdit Colliderで頭が入る高さまで部屋を囲みます</li>
+    </ol>
+
+    <h2 id="install-prefab">Prefabで入れる場合</h2>
+    <p><code>Assets/haya/RoomOutsideAudioMute/Prefabs/RoomOutsideAudioMute.prefab</code> をシーンに配置し、Outside Audio Sourcesに音源を登録してください。部屋Boxは登録済みです。</p>
+
+    <h2 id="notes">制限・注意</h2>
+    <ul>
+      <li>指定エリア内でのみ、登録したAudioSourceの音を消します（ローカル判定）</li>
+      <li>複数の音源に対応し、複数のBoxColliderでL字型などの範囲も作れます</li>
+      <li>既存の防音コライダーを再利用でき、境界でのちらつきを防ぐ仕組み（ヒステリシス）があります</li>
+      <li>ボイスチャット・アバターの音・未登録の音源には効きません</li>
+      <li>同じ音源を複数のRoom Silenceで使うのは非対応です</li>
+      <li>他ギミックのミュート変更と競合する場合があります</li>
+      <li>動画の同期ずれが既知の問題としてあります</li>
+    </ul>
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>

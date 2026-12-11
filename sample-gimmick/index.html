@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample?ギミック — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="Sample?ギミック（通常版・拡張版）の必要環境、導入、アップグレード手順、GIFの設定、操作・初期設定。">
+<link rel="canonical" href="https://haya-shop.github.io/sample-gimmick/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="Sample?ギミック — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="Sample?ギミック（通常版・拡張版）の必要環境、導入、アップグレード手順、GIFの設定、操作・初期設定。">
+<meta property="og:url" content="https://haya-shop.github.io/sample-gimmick/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script src="../search-index.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="../nurikasane/">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">Sample?ギミック</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#env">必要環境</a></li>
+      <li><a href="#install">導入</a></li>
+      <li><a href="#editions">通常版と拡張版の違い</a></li>
+      <li><a href="#upgrade">通常版からのアップグレード</a></li>
+      <li><a href="#gif">GIFの設定（拡張版）</a></li>
+      <li><a href="#usage">操作・初期設定</a></li>
+      <li><a href="#notes">補足</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">AVATAR GIMMICK / GUIDE</p>
+    <h1>Sample?ギミック</h1>
+    <p class="lead">アバターの前方に画像を表示するギミック</p>
+
+    <p>アバターの前方に画像を表示するギミックです。通常版と、GIFアニメーションに対応した拡張版があります。</p>
+
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>価格</td><td>通常版 ¥0（静止画）／支援版 ¥300（アニメーションGIF対応＝拡張版）</td></tr>
+    </table>
+    <p class="purchase"><a class="btn btn-primary" href="https://haya-shop.booth.pm/items/8902203" target="_blank" rel="noopener">BOOTHで購入する</a></p>
+
+    <h2 id="env">必要環境</h2>
+    <ul>
+      <li>VRChat SDK - Avatars、Modular Avatar（NDMF含む）導入済みのUnityプロジェクト</li>
+      <li>制作・検証：Unity 2022.3.22f1 / SDK 3.10.4 / Modular Avatar 1.18.3</li>
+      <li>Quest単体は非対応</li>
+    </ul>
+
+    <h2 id="install">導入</h2>
+    <ol>
+      <li>unitypackageをUnityへImportします（通常版：<code>SampleGimmick.unitypackage</code>／拡張版：<code>SampleGimmickEX.unitypackage</code>）</li>
+      <li><code>Tools → haya → Sample?ギミック</code> を開きます</li>
+      <li>Hierarchyのアバターを指定します</li>
+      <li>必要に応じて画像・大きさ・高さ・前方距離・回転を変更します</li>
+      <li>「画像を接続して導入 / 更新」を押し、シーンを保存してBuild &amp; Test / Uploadします</li>
+    </ol>
+
+    <h2 id="editions">通常版と拡張版の違い</h2>
+    <table>
+      <tr><th scope="col">機能</th><th scope="col">通常版</th><th scope="col">拡張版</th></tr>
+      <tr><td>静止画（PNG・JPG）</td><td>○（透過PNG対応）</td><td>○（透過PNG対応）</td></tr>
+      <tr><td>アニメーションGIF</td><td>—</td><td>○（透過GIF対応）</td></tr>
+    </table>
+
+    <h2 id="upgrade">通常版からのアップグレード</h2>
+    <ol>
+      <li>念のためUnityプロジェクトをバックアップします</li>
+      <li>通常版が入っているプロジェクトへ、<code>SampleGimmickEX.unitypackage</code> を上書きImportします</li>
+      <li>コンパイル終了後、<code>Tools → haya → Sample?ギミック</code> を開きます</li>
+      <li>導入済みのアバターを指定すると、既存の設定が読み込まれます</li>
+      <li>必要な設定を変更し、「画像を接続して導入 / 更新」を押して保存・再アップロードします</li>
+    </ol>
+    <div class="note">
+      <p>既存のギミックを削除する必要はありません。拡張版の導入後に、通常版を上書きImportしないでください。</p>
+    </div>
+
+    <h2 id="gif">GIFの設定（拡張版）</h2>
+    <ol>
+      <li>導入画面で「アニメーションGIFを使用」をONにします</li>
+      <li>1フレームの最大解像度を選択します。初期値は256pxです</li>
+      <li>「GIFファイルを選んで変換」からGIFを指定します</li>
+      <li>「画像を接続して導入 / 更新」を押して保存・再アップロードします</li>
+    </ol>
+    <ul>
+      <li>変換済みGIFは再利用できます。変換後は元のGIFファイルがなくても動作します</li>
+      <li>GIFはループ再生します。ONにするたびに先頭へ戻る仕様ではありません</li>
+      <li>GIFの再生位置は他のプレイヤーと同期しません</li>
+      <li>GIFの入力上限は16MB・縦横各2048px・256フレーム・1周60秒です。容量上限に達した場合は解像度を下げるか、GIFを短くしてください</li>
+    </ul>
+
+    <h2 id="usage">操作・初期設定</h2>
+    <ul>
+      <li>VRChat内：Sample?ギミック → ON / OFF</li>
+      <li>初期OFF。前回のON状態は保存しません</li>
+      <li>画像：付属Sample.png / Size：0.5m / Forward Offset：0.5m / Height：0.02m / Rotation：0°</li>
+      <li>Materialの手動編集は不要です</li>
+    </ul>
+
+    <h2 id="notes">補足</h2>
+    <ul>
+      <li>アバターの前方に追従します。地形・斜面への自動追従はありません</li>
+      <li>既存設定は導入画面でアバターを選択すると読み込まれます</li>
+      <li>更新Importだけでは既存の個別設定が新しい初期値に揃わないことがあります</li>
+      <li>Mip Mapを使う画像はStreaming Mip Mapsも有効にしてください</li>
+    </ul>
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>

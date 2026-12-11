@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoraFlux — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="SoraFlux は、時間経過と天候で空が変わるSkyboxギミック（ワールド用）です。必要な環境、導入、調整、既存ワールドへの影響。">
+<link rel="canonical" href="https://haya-shop.github.io/soraflux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="SoraFlux — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="SoraFlux は、時間経過と天候で空が変わるSkyboxギミック（ワールド用）です。必要な環境、導入、調整、既存ワールドへの影響。">
+<meta property="og:url" content="https://haya-shop.github.io/soraflux/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script src="../search-index.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="../nurikasane/">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">SoraFlux</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#env">必要な環境</a></li>
+      <li><a href="#install">導入</a></li>
+      <li><a href="#adjust">導入後の調整（必要な場合だけ）</a></li>
+      <li><a href="#impact">既存ワールドへの影響</a></li>
+      <li><a href="#notes">補足</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">WORLD GIMMICK / GUIDE</p>
+    <h1>SoraFlux</h1>
+    <p class="lead">時間経過と天候で空が変わるSkyboxギミック（ワールド用）</p>
+
+    <p>時間経過と天候で空が変わるSkyboxギミック（ワールド用）です。</p>
+
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>価格</td><td>通常版 ¥0／支援版 ¥150（内容は同じです）</td></tr>
+    </table>
+    <p class="purchase"><a class="btn btn-primary" href="https://haya-shop.booth.pm/items/9073114" target="_blank" rel="noopener">BOOTHで購入する</a></p>
+
+    <h2 id="env">必要な環境</h2>
+    <ul>
+      <li>VRChat Creator Companionで作成したWindows/PC用Worldsプロジェクト</li>
+      <li>開発・検証環境：Unity 2022.3.22f1、VRChat SDK Worlds 3.10.5（UdonSharpを含む）</li>
+    </ul>
+
+    <h2 id="install">導入</h2>
+    <ol>
+      <li>導入先のUnityプロジェクトで <code>SoraFlux.unitypackage</code> を開き、全項目をImportします</li>
+      <li>自分のワールドシーンを開き、Unity上部の「SoraFlux → かんたん導入」を選びます</li>
+      <li>「このシーンに導入」を押し、Ctrl+Sでシーンを保存します</li>
+    </ol>
+    <p>あとはVRChat SDKからBuild &amp; Test。確認後にワールドをアップロードしてください。Prefabを手動配置したり、Skyboxや各スクリプトの参照を手作業でつなぐ必要はありません。同梱シーンに乗り換える必要もありません。</p>
+
+    <h2 id="adjust">導入後の調整（必要な場合だけ）</h2>
+    <p>Hierarchyの「SoraFluxEnvironment」を選択します。</p>
+    <ul>
+      <li>SoraFlux SunのClock Speed：60で現実24分／1日、600で2分24秒／1日</li>
+      <li>Run ClockをOFFにすると時計停止（自動天候とは別）</li>
+    </ul>
+
+    <h2 id="impact">既存ワールドへの影響</h2>
+    <ul>
+      <li>シーンのSkyboxをSoraFluxへ変更します</li>
+      <li>既存の有効なDirectional Lightがあれば、その照明を優先します。その場合、空が夜でも既存照明が明るいままになることがあります</li>
+      <li>既存のReference Cameraは維持。未設定ならSoraFluxのFar Clip 5000カメラを設定します</li>
+      <li>別の天候/時間スクリプトがSkyboxを書き換えている場合は、その制御との調整が必要です</li>
+      <li>SoraFluxが既にあれば、無効なオブジェクトも含め二重配置せず選択します</li>
+      <li>既存SoraFluxのシーン設定を自動上書きする更新機能ではありません</li>
+    </ul>
+
+    <h2 id="notes">補足</h2>
+    <ul>
+      <li>昼夜サイクル（実時間連動・カスタム速度）と、気温・湿度・風のパラメータから決まる自動ランダム天候に対応します。雨・雪・雷・環境音・雨上がりの虹があります</li>
+      <li>ユーザー間の同期は今後予定で、現時点では未実装です</li>
+      <li>サンプルワールドがあります</li>
+    </ul>
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>

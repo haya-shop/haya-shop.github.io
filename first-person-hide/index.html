@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分にだけ服とかを見せないギミック — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="自分にだけ服とかを見せないギミックの必要なもの、使い方、MA統合衣装の動作、解除・変更。">
+<link rel="canonical" href="https://haya-shop.github.io/first-person-hide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="自分にだけ服とかを見せないギミック — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="自分にだけ服とかを見せないギミックの必要なもの、使い方、MA統合衣装の動作、解除・変更。">
+<meta property="og:url" content="https://haya-shop.github.io/first-person-hide/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script src="../search-index.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="../nurikasane/">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">自分にだけ服とかを見せないギミック</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#requirements">必要なもの</a></li>
+      <li><a href="#usage">使い方</a></li>
+      <li><a href="#ma">MA統合衣装の動作</a></li>
+      <li><a href="#remove">解除・変更</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">UNITY EDITOR TOOL / GUIDE</p>
+    <h1>自分にだけ服とかを見せないギミック</h1>
+    <p class="lead">衣装を自分視点だけ非表示にするツール</p>
+
+    <p>指定した衣装を、自分視点だけ非表示にするためのツールです。</p>
+
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>価格</td><td>通常版 ¥0／支援版 ¥100（内容は同じです）</td></tr>
+    </table>
+    <p class="purchase"><a class="btn btn-primary" href="https://haya-shop.booth.pm/items/8980843" target="_blank" rel="noopener">BOOTHで購入する</a></p>
+
+    <h2 id="requirements">必要なもの</h2>
+    <ul>
+      <li>VRChat Avatars SDKとModular Avatar（付属のNDMFを含む）を導入したUnityプロジェクト</li>
+      <li>SDK・MA・NDMF自体はパッケージに同梱しません</li>
+    </ul>
+
+    <h2 id="usage">使い方</h2>
+    <ol>
+      <li>作業中のシーンを保存・バックアップします</li>
+      <li><code>FirstPersonHide.unitypackage</code> をインポートします</li>
+      <li><code>Tools → haya → 自分視点だけ非表示</code> を開きます</li>
+      <li>Hierarchyからアバター本体と、非表示にしたい衣装のルートを指定します</li>
+      <li>「対象をチェック」で対象メッシュ数と追加ボーン・Constraintの概算を確認します</li>
+      <li>「自分視点だけ非表示にする」を押して、シーンを保存します</li>
+    </ol>
+    <div class="note">
+      <p>衣装を着せるMAの設定は先に済ませてください。このツールは、未設定の衣装をアバターへ着せる機能ではありません。</p>
+    </div>
+
+    <h2 id="ma">MA統合衣装の動作</h2>
+    <p>スキニング衣装は、選択範囲内のSkinnedMeshRendererを登録します。ビルド時にMA Merge Armatureの統合が終わってから、衣装用の描画ボーンを生成して参照先を差し替えます。</p>
+    <p>元ボーンの位置・回転・スケールをVRC Constraintで追従し、衣装用の共通ルートだけをHeadChopで縮小します。体や元PhysBoneを直接縮小・複製しません。メッシュ、マテリアル、ブレンドシェイプ、Rendererの階層・rootBoneは保持します。編集シーンのボーンやメッシュは変更しません。</p>
+    <p>追加されるのは、参照ボーンとその祖先分の描画ボーン、各ボーンにつきParent / Scale Constraintの2個、共通ルート1個、HeadChop1個です。MA統合後に数が変わるため、画面の数は概算です。アバターの負荷・Performance Rankに影響します。</p>
+
+    <h2 id="remove">解除・変更</h2>
+    <ul>
+      <li>アバターと衣装を選び「選択した小物の設定を解除」。衣装用設定はUnity再起動後も解除できます</li>
+      <li>直後はCtrl+Zでも取り消せます</li>
+      <li>対象メッシュを後から追加・削除した場合は、解除して再適用してください</li>
+      <li>通常のMeshRenderer小物は従来の直接設定方式です。この方式の解除ボタンは追加したUnityセッション中のみ有効で、再起動後はInspectorからVRC Head Chopを解除します</li>
+    </ul>
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>

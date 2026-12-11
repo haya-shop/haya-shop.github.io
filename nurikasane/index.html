@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぬりかさね / Nurikasane! — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="ぬりかさね / Nurikasane! は、3Dで直接塗れる・グラデも作れるVRChat向けマスク作成ツールです。導入手順と使い方。">
+<link rel="canonical" href="https://haya-shop.github.io/nurikasane/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="ぬりかさね / Nurikasane! — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="ぬりかさね / Nurikasane! は、3Dで直接塗れる・グラデも作れるVRChat向けマスク作成ツールです。導入手順と使い方。">
+<meta property="og:url" content="https://haya-shop.github.io/nurikasane/">
+<meta property="og:image" content="https://haya-shop.github.io/assets/nurikasane-logo-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script src="../search-index.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="./" aria-current="page">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">ぬりかさね / Nurikasane!</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#features">できること</a></li>
+      <li><a href="#env">動作環境</a></li>
+      <li><a href="#install">導入手順</a></li>
+      <li><a href="#editions">通常版と支援版</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">UNITY EDITOR TOOL / GUIDE</p>
+    <h1>ぬりかさね / Nurikasane!</h1>
+    <p class="lead">3Dで直接塗れる・グラデも作れるマスク作成ツール</p>
+    <p class="doc-logo"><img src="../assets/nurikasane-logo.webp" alt="ぬりかさね ロゴ"></p>
+
+    <p>アバター改変で使うマスクテクスチャを、Unityの中で直接作れるEditor拡張です。
+    UVキャンバスに塗るのはもちろん、モデルの3D表示の上から直接塗ることもできます。
+    グラデーション生成や、継ぎ目のにじみを防ぐUV境界補正など、
+    「出したマスクが実物で破綻しない」ための仕組みを揃えています。</p>
+
+    <h2 id="features">できること</h2>
+    <ul>
+      <li><strong>3D直接ペイント</strong> — モデルを見ながら、その場に塗れます</li>
+      <li><strong>UVキャンバスペイント</strong> — 従来どおりUV上で塗ることもできます</li>
+      <li><strong>グラデーション生成</strong> — 直線／放射状／3D方向／3D球状の4方式、多点ストップ対応</li>
+      <li><strong>UV境界補正</strong> — 出力時に境界を補正して、ミップマップによる継ぎ目のにじみを防ぎます</li>
+      <li><strong>プレビュー</strong> — 確定前に結果を確認でき、二重適用の心配がありません</li>
+    </ul>
+
+    <h2 id="env">動作環境</h2>
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>対応OS</td><td>Windows（macOS / Linux は未検証）</td></tr>
+      <tr><td>配布形式</td><td>VPM（VCC / ALCOM で導入・更新）</td></tr>
+      <!-- 要確認: 対応Unityバージョン -->
+    </table>
+
+    <h2 id="install">導入手順</h2>
+    <ol>
+      <li>BOOTHで購入し、ダウンロードしたZIPを解凍します</li>
+      <li>ZIP内の <code>Setup</code> を実行します（購入者登録と、VPMリポジトリの案内が行われます）</li>
+      <li>VCC / ALCOM でプロジェクトを開き、パッケージ一覧から「ぬりかさね」を追加します</li>
+      <li>Unityでプロジェクトを開くと、ツールが使えるようになります</li>
+    </ol>
+    <div class="note">
+      <p>更新はVCC / ALCOMから行えます。ZIPを取り直す必要はありません。</p>
+    </div>
+
+    <h2 id="editions">通常版と支援版</h2>
+    <table>
+      <tr><th scope="col">機能</th><th scope="col">通常版</th><th scope="col">支援版</th></tr>
+      <tr><td>マスク作成の基本機能</td><td>○</td><td>○</td></tr>
+      <tr><td>ベータ機能の先行体験</td><td>—</td><td>○</td></tr>
+    </table>
+    <p>支援版は、開発中のベータ機能を先に触れる版です。
+    ベータ機能は、安定したら通常版へ昇格する場合があります。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>支援版にしたら、通常版も必要ですか？</h3>
+    <p>支援版の導入時に通常版も一緒に導入されます。別途購入する必要はありません。
+    （通常版と支援版は同じバージョンで揃えてください）</p>
+    <h3>作ったマスクは商用利用できますか？</h3>
+    <!-- 要確認: 利用規約の文面 -->
+    <p>利用規約はBOOTHの商品ページをご確認ください。</p>
+    <h3>うまく動かない時は？</h3>
+    <p>BOOTHのメッセージからお問い合わせください。その際、Unityのバージョンと、
+    何をした時にどうなったかを書いてもらえると助かります。</p>
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>
