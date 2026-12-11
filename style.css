@@ -44,3 +44,27 @@
 
 .notfound .nf-gift{margin:38px 0 0;font-size:14px;color:var(--muted)}
 .notfound .nf-gift a{font-weight:700}
+
+/* dark mode */
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8edf4;--navy:#a5dff2;--blue:#3e7fb0;--link:#a5dff2;--muted:#9fb0c3;--line:#2c3a4d;--bg:#101722}
+  body{background:var(--bg)}
+  .site-header{background:#101722f5}
+  .card,.doc,.search-dialog{background:#17202f}
+  .btn-primary{background:#a5dff2;color:#101722}
+  .btn-ghost{background:#17202f;color:var(--ink)}
+  .doc ol li:before{background:#a5dff2;color:#101722}
+  .site-footer{background:#0b111c}
+  .footer-logo{color:#e8edf4}
+  code{background:#1d2a3d;border-color:#2c3a4d}
+  .note{background:#16283a}
+  .product-art{background:#16283a}
+  .logo-art{background:#fff}
+  .type-art{background:#1d2a3d}
+  .hero h1 span{background:linear-gradient(transparent 63%,#3e7fb0 63%,#3e7fb0 91%,transparent 91%)}
+  .search-dialog input{background:#101722;color:var(--ink);border-color:#3a4c63}
+  .skip-link{background:#17202f;color:var(--ink)}
+  .notfound .nf-code{color:#e8edf4}
+  .notfound .nf-code .nf-zero{color:#a5dff2}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#a5dff2}
+}
