@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません — Haya__ CREATOR'S GUIDE</title>
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/style.css">
+<script src="/search-index.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="/nurikasane/">ぬりかさね</a>
+      <a href="/mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+  <section class="hero notfound">
+    <div class="hero-copy">
+      <p class="eyebrow">404 / NOT FOUND</p>
+      <p class="nf-code" aria-hidden="true"><span>4</span><span class="nf-zero">0</span><span>4</span></p>
+      <h1 id="nf-line">このページは改変中です。<br>ずっと</h1>
+      <p class="sub">URLが変わったか、削除されたページかもしれません。<br>トップから探してみてください。</p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="https://haya-shop.github.io/">トップへ戻る</a>
+        <a class="btn btn-ghost" href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTHショップへ</a>
+      </div>
+      <p class="nf-gift">……ここまで辿り着いた人へ。<a href="/assets/404-maigofuda.zip" download>404アクセサリー</a>、置いておきます。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+    <a href="https://x.com/haya__vrc" target="_blank" rel="noopener">X（個人）</a>
+  </div>
+  <p>© Haya__</p>
+</footer>
+
+<script>
+(function(){
+  var lines=[
+    'このページは改変中です。<br>ずっと',
+    'ここは、<br>改変のしようがない',
+    'このURLは、<br>まだ改変されてない',
+    '存在しないページの、<br>存在しないドキュメント',
+    '改変は簡単。<br>道に迷うのは、もっと簡単',
+    '簡単に、を届ける店から、<br>見つからないページを'
+  ];
+  document.getElementById('nf-line').innerHTML=lines[Math.floor(Math.random()*lines.length)];
+})();
+</script>
+</body>
+</html>
