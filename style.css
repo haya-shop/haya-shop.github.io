@@ -68,3 +68,7 @@
   .notfound .nf-code .nf-zero{color:#a5dff2}
   a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#a5dff2}
 }
+
+/* product list alignment */
+.product-list li{grid-template-columns:minmax(200px,340px) 1fr auto;align-items:baseline;column-gap:28px}
+@media (max-width:720px){.product-list li{grid-template-columns:1fr auto}.product-list .desc{grid-column:1/-1}}
