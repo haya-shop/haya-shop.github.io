@@ -11,7 +11,10 @@
 <meta property="og:title" content="SoraFlux — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="SoraFlux は、時間経過と天候で空が変わるSkyboxギミック（ワールド用）です。必要な環境、導入、調整、既存ワールドへの影響。">
 <meta property="og:url" content="https://haya-shop.github.io/soraflux/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -46,6 +49,7 @@
       <li><a href="#adjust">導入後の調整（必要な場合だけ）</a></li>
       <li><a href="#impact">既存ワールドへの影響</a></li>
       <li><a href="#notes">補足</a></li>
+      <li><a href="#features">調整の考え方</a></li>
     </ul>
   </aside>
 
@@ -98,6 +102,15 @@
       <li>ユーザー間の同期は今後予定で、現時点では未実装です</li>
       <li>サンプルワールドがあります</li>
     </ul>
+<!-- enhance:soraflux -->
+<h2 id="features">調整の考え方</h2>
+<ul>
+<li>Prefabを手動配置したり、Skyboxや各スクリプトの参照を手作業でつなぐ必要はありません。同梱シーンに乗り換える必要もありません。「このシーンに導入」を押して保存するだけです。</li>
+<li>時間の進み方は <code>SoraFluxEnvironment</code> のClock Speedで調整します（60で現実24分／1日、600で2分24秒／1日）。Run ClockをOFFにすると時計だけ止まり、自動天候とは別に動きます。</li>
+<li>天候は気温・湿度・風のパラメータから自動で決まります。雨・雪・雷・環境音・雨上がりの虹があります。</li>
+<li>ユーザー間の同期は今後予定で、現時点では未実装です。同じワールドでも、見ている人ごとに空の状態が異なる場合があります。</li>
+</ul>
+<!-- /enhance:soraflux -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

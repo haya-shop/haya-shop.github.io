@@ -11,7 +11,10 @@
 <meta property="og:title" content="SkyMirror Studio — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="SkyMirror Studio は、Skyboxを無限の鏡面海に変えるワールド用ツールです。導入・生成・注意事項。">
 <meta property="og:url" content="https://haya-shop.github.io/skymirror/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -46,6 +49,7 @@
       <li><a href="#settings">設定変更・差し戻し</a></li>
       <li><a href="#notes">注意事項</a></li>
       <li><a href="#errors">エラーが発生した場合</a></li>
+      <li><a href="#details">水面設定の選び方</a></li>
     </ul>
   </aside>
 
@@ -97,6 +101,18 @@
     <h2 id="errors">エラーが発生した場合</h2>
     <p>画面のエラー内容を確認してください。お問い合わせの際は「詳細設定・診断」内の「診断情報をコピー」で取得した情報と再現手順を添えてください。</p>
     <p>生成済みShaderの改行警告は「詳細設定・診断」内の「生成Shaderの改行修復」から修復できます。</p>
+<!-- enhance:skymirror -->
+<h2 id="details">水面設定の選び方</h2>
+<p>追加のCamera・Reflection Probe・RenderTexture・水面Mesh・UdonSharpは一切使わず、SkyboxのShader自体を直接描画する方式です。ワールドに余計な仕組みを増やさずに、空が水面に映り込む無限遠景へ変換できます。</p>
+<ul>
+<li><strong>描画品質は3段階</strong> — 高画質（反射方向の波）／軽量（明暗の波のみ）／最軽量（波なし）。Quest向けは最軽量での生成を推奨します。</li>
+<li><strong>水面の調整</strong> — 反射の強さ・明るさ・水面色・フレネル・水平線のなじませ方（Natural／Soft／Endless）・さざ波。</li>
+<li><strong>プリセット5種</strong> — 完全鏡面／静かな海／暗い水面／無限の鏡面海／軽量・静止水面。</li>
+<li>条件を満たす独自の動的Skybox Shaderは、ソース変換で対応します（アニメーションする空も動きを維持）。対応できない構造のShaderは、無理に変換せず理由を表示して停止します。</li>
+<li>生成時に構造確認・自己診断・Shaderコンパイル・保存確認を自動実行します。失敗した場合は適用せず、元のSkyboxを保持します。</li>
+</ul>
+<div class="note"><p>PC版とQuest版は、別プロジェクトまたは別シーンで生成・管理してください。ビルド対象を切り替えても、生成済みの品質は自動では変わりません。生成されるShaderには元のSkyboxのShaderが含まれるため、生成物はご自身のプロジェクト内でのみ使用し、元アセットの利用規約に従ってください（生成物の単体再配布はできません）。</p></div>
+<!-- /enhance:skymirror -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

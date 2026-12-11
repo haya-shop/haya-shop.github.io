@@ -11,7 +11,10 @@
 <meta property="og:title" content="エクペン — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="エクペンは、エク専用のアバターギミックです。タクトをペン代わりにして空に線を描けます。導入方法と使い方。">
 <meta property="og:url" content="https://haya-shop.github.io/ekupen/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -44,6 +47,7 @@
       <li><a href="#install">導入方法</a></li>
       <li><a href="#usage">使い方</a></li>
       <li><a href="#notes">補足・制限</a></li>
+      <li><a href="#trouble">うまく導入・操作できないとき</a></li>
     </ul>
   </aside>
 
@@ -92,6 +96,15 @@
       <li>古い線は180秒でフェードし、線の総延長は約8mです</li>
       <li>線幅は固定で、描いた線の保存機能はありません</li>
     </ul>
+<!-- enhance:ekupen -->
+<h2 id="trouble">うまく導入・操作できないとき</h2>
+<ul>
+<li><strong>自動導入できない</strong> — タクトを外す改変や、タクトのHierarchyを変更したアバターでは自動導入できません。標準のタクト構成に戻してから試してください。</li>
+<li><strong>Scaleを変更している</strong> — アバターのScaleを変更している場合は導入できません（消しゴムの大きさがScale 1前提のため）。</li>
+<li><strong>ジェスチャーが競合する</strong> — 描画と消去に右手のジェスチャー（ハンドガン／ロックンロール）を使うため、同じジェスチャーを使うギミック（ジェスチャー連動の表情・手ポーズ系など）とは競合する場合があります。描けない・消えないときは、まずそちらをOFFにして確認してください。</li>
+<li><strong>線が描けない</strong> — Pen ModeがONか、タクトを出した状態になっているかを確認してください。タクト表示が前提です。</li>
+</ul>
+<!-- /enhance:ekupen -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

@@ -11,7 +11,10 @@
 <meta property="og:title" content="Sample?ギミック — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="Sample?ギミック（通常版・拡張版）の必要環境、導入、アップグレード手順、GIFの設定、操作・初期設定。">
 <meta property="og:url" content="https://haya-shop.github.io/sample-gimmick/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -48,6 +51,7 @@
       <li><a href="#gif">GIFの設定（拡張版）</a></li>
       <li><a href="#usage">操作・初期設定</a></li>
       <li><a href="#notes">補足</a></li>
+      <li><a href="#image">画像の差し替え方</a></li>
     </ul>
   </aside>
 
@@ -127,6 +131,15 @@
       <li>更新Importだけでは既存の個別設定が新しい初期値に揃わないことがあります</li>
       <li>Mip Mapを使う画像はStreaming Mip Mapsも有効にしてください</li>
     </ul>
+<!-- enhance:sample-gimmick -->
+<h2 id="image">画像の差し替え方</h2>
+<ol>
+<li><code>Tools → haya → Sample?ギミック</code> を開き、導入済みのアバターを指定します。既存の設定が読み込まれます。</li>
+<li>画像を指定し直し、必要に応じて大きさ・高さ・前方距離・回転を変更します。PNG・JPGが使え、透過PNGにも対応します（拡張版は透過GIFも可）。</li>
+<li>「画像を接続して導入 / 更新」を押し、シーンを保存してBuild &amp; Test／Uploadします。</li>
+</ol>
+<p>Materialの手動編集は不要です。表示はアバターの前方に追従しますが、地形・斜面への自動追従はありません。</p>
+<!-- /enhance:sample-gimmick -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

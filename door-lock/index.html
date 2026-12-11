@@ -11,7 +11,10 @@
 <meta property="og:title" content="Door Lock System — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="Door Lock System は、ワールド用の施錠・解錠ギミックです。同梱アセットとクレジット。">
 <meta property="og:url" content="https://haya-shop.github.io/door-lock/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -41,8 +44,10 @@
   <aside class="toc" aria-label="このページの目次">
     <p class="toc-title">目次</p>
     <ul>
-      <li><a href="#credits">同梱アセット・クレジット</a></li>
       <li><a href="#features">機能概要</a></li>
+      <li><a href="#credits">同梱アセット・クレジット</a></li>
+      <li><a href="#install">導入手順</a></li>
+      <li><a href="#settings">設定の調整</a></li>
     </ul>
   </aside>
 
@@ -81,6 +86,27 @@
     <div class="note">
       <p>元作者による公式製品ではありません。LuraSwitch2は必要素材とコンパイル用スクリプトの抜粋です。</p>
     </div>
+<!-- enhance:door-lock -->
+<h2 id="install">導入手順</h2>
+<ol>
+<li>unitypackageをワールド用のUnityプロジェクトにインポートします。文字表示の準備として、<code>Window → TextMeshPro → Import TMP Essential Resources</code> を先に実行してください。</li>
+<li>Unity上部のメニュー <code>Tools → Door Lock System → かんたん導入</code> を開きます（Play中は作成できません。Playを停止してから操作してください）。</li>
+<li>同梱の設定済みPrefabを配置するか、画面のボタンで「ドア2枚と施錠スイッチを作成」します。LuraSwitch2の <code>Switch_Key.prefab</code> を指定してください。</li>
+<li>作成された <code>Outside</code>（外側）と <code>Inside</code>（内側）を、それぞれの部屋へ移動します。</li>
+<li><code>Landing</code>（到着地点）を床の上へ配置します。入室用と退出用の2つあります。</li>
+</ol>
+<p>「最初から施錠する」を選ぶと初期状態が施錠になります。ON＝施錠、OFF＝解錠で、全員共通（Global）で切り替わります。スイッチはInside内に作成され、内側からは常に退出できます。作成直後はCtrl+Zで取り消せます。</p>
+<h2 id="settings">設定の調整</h2>
+<ul>
+<li><strong>テレポート先</strong> — 行き先Transformを指定します。「行き先を固定」をONにすると起動時の位置に固定され、OFFでは常に現在の位置へ移動します。</li>
+<li><strong>連打防止</strong> — 次に実行できるまでの待ち時間（秒）を設定できます。</li>
+<li><strong>地面に合わせる</strong> — ONで床の高さに着地します。地面判定の距離や、到着時に少し前へ出す前方オフセットも調整できます。</li>
+<li><strong>距離制限</strong> — 近すぎる時は回転のみ（位置は据え置き）、遠すぎる時は実行しない、といった制限を設定できます（遠距離制限は0で無制限）。</li>
+<li><strong>マスターのみ実行</strong> — ONにするとテレポートをインスタンスマスターのみに制限できます。</li>
+<li><strong>効果音・状態表示</strong> — 施錠／解錠／拒否／テレポートの効果音や、施錠・解錠状態の表示オブジェクトは任意で設定できます。</li>
+</ul>
+<div class="note"><p>入室側だけに鍵を設定し、退出側は未設定にしてください。スイッチはGlobal／Toggleにし、TargetsにLockedMarkerを指定します。基本設定が済んだら、到着地点の床・壁との重なり、実機操作と複数人同期をBuild &amp; Testで確認してください。</p></div>
+<!-- /enhance:door-lock -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

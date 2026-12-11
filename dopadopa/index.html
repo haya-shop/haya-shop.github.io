@@ -11,7 +11,10 @@
 <meta property="og:title" content="dopadopa — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="dopadopa は、lilToon対応の虹色マテリアル生成ツールです。注意事項。">
 <meta property="og:url" content="https://haya-shop.github.io/dopadopa/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -41,8 +44,11 @@
   <aside class="toc" aria-label="このページの目次">
     <p class="toc-title">目次</p>
     <ul>
-      <li><a href="#notes">注意事項</a></li>
       <li><a href="#features">できること</a></li>
+      <li><a href="#notes">注意事項</a></li>
+      <li><a href="#install">導入方法</a></li>
+      <li><a href="#usage">基本的な使い方</a></li>
+      <li><a href="#trouble">うまくいかないとき</a></li>
     </ul>
   </aside>
 
@@ -84,6 +90,39 @@
     </div>
     <p>このフォルダには、dopadopaで生成したマテリアル・メッシュ・復元履歴などの重要なデータが保存されています。削除すると、適用済みマテリアルの参照切れや、元に戻す機能が正常に動作しなくなる可能性があります。</p>
     <p>アバターを元の状態に戻す際は、必ずUnity上部の <code>Tools → haya → dopadopa → 元に戻す</code> から操作してください。</p>
+<!-- enhance:dopadopa -->
+<h2 id="install">導入方法</h2>
+<ol>
+<li>lilToonを導入したUnityプロジェクトを用意します（lilToon本体は含まれません）。</li>
+<li>ダウンロードしたZIPを解凍し、中のunitypackageをプロジェクトに導入します（<code>Assets/haya/dopadopa</code> に入ります）。</li>
+<li>Unity上部のメニュー <code>Tools → haya → dopadopa</code> からツールを開きます。</li>
+</ol>
+<p>衣装・髪・翼・アクセサリーなど、さまざまなパーツに使えます。PC向けVRChatアバター用で、Quest・Android・iOS向けアバターには対応していません。</p>
+<h2 id="usage">基本的な使い方</h2>
+<ol>
+<li>ツールを開き、虹色を追加したいマテリアル（またはアバターのパーツ）を対象として選択します。</li>
+<li>プリセットを選ぶか、各項目を調整します。最初はプリセットから始めるのがおすすめです。</li>
+<li>生成・適用を実行すると、虹色マテリアルが生成され、対象に適用されます。</li>
+</ol>
+<p>生成したマテリアル・メッシュ・復元履歴はdopadopaフォルダ内に自動保存されます。元のマテリアルやFBXは直接上書きされません。</p>
+<h3>プリセット</h3>
+<ul>
+<li><strong>自然な虹色</strong> — 元の見た目を活かしながら、控えめな虹色を追加します。</li>
+<li><strong>大当たり</strong> — 鮮やかな虹色と光のラインが流れる、派手な演出です。</li>
+<li><strong>オーロラ</strong> — ゆっくりと虹色が移動する、柔らかな演出です。</li>
+</ul>
+<p>プリセット適用後も、虹色の強さ・帯の数・移動速度・縦横方向のスクロール・合成モード・元の陰影の反映度・マスク画像による適用範囲・光のラインによる発光を自由に調整できます。虹色はlilToonのメインカラー2nd・3rdの空きレイヤーを使って追加されます。</p>
+<h3>複数パーツへの一括適用とUV継ぎ目補正</h3>
+<p>対象のマテリアルを複数選択すると、共通の設定でまとめて生成・適用できます。パーツ間で虹色の位置をそろえる機能もあるため、複数のメッシュに分かれた衣装や翼でも、虹色が連続して見えるように調整できます。</p>
+<p>UV継ぎ目補正は、モデルの頂点位置を基準に虹色専用のUVを生成し、異なるUVアイランド間でも虹色の位置をそろえやすくする機能です。元のUVやFBXを直接変更することなく利用できます。使うにはメッシュのRead/Write設定が有効で、空きUVチャンネルがあることが必要です。基準姿勢の頂点位置から生成するため、アバターの変形後に再計算されるものではありません。</p>
+<h2 id="trouble">うまくいかないとき</h2>
+<ul>
+<li><strong>虹色が追加されない</strong> — メインカラー2nd・3rdのレイヤーがすでに使用中の場合、そのレイヤーは上書きされません。空きレイヤーのあるマテリアルで試してください。</li>
+<li><strong>光のラインが出ない</strong> — 光のラインはEmission 2ndを使用します。すでに使用されている場合は追加されません。</li>
+<li><strong>UV補正が使えない</strong> — メッシュのRead/Write設定と、空きUVチャンネルがあるかを確認してください。</li>
+<li><strong>虹色の継ぎ目が完全には消えない</strong> — モデルやマテリアルの構成によって、表示結果が異なる場合があります。</li>
+</ul>
+<!-- /enhance:dopadopa -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>

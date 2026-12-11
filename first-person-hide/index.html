@@ -11,7 +11,10 @@
 <meta property="og:title" content="自分にだけ服とかを見せないギミック — Haya__ CREATOR'S GUIDE">
 <meta property="og:description" content="自分にだけ服とかを見せないギミックの必要なもの、使い方、MA統合衣装の動作、解除・変更。">
 <meta property="og:url" content="https://haya-shop.github.io/first-person-hide/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -45,6 +48,7 @@
       <li><a href="#usage">使い方</a></li>
       <li><a href="#ma">MA統合衣装の動作</a></li>
       <li><a href="#remove">解除・変更</a></li>
+      <li><a href="#check">設定後の確認</a></li>
     </ul>
   </aside>
 
@@ -91,6 +95,15 @@
       <li>対象メッシュを後から追加・削除した場合は、解除して再適用してください</li>
       <li>通常のMeshRenderer小物は従来の直接設定方式です。この方式の解除ボタンは追加したUnityセッション中のみ有効で、再起動後はInspectorからVRC Head Chopを解除します</li>
     </ul>
+<!-- enhance:first-person-hide -->
+<h2 id="check">設定後の確認</h2>
+<ul>
+<li>自分の視点では対象の衣装・小物が見えず、鏡と他のユーザーからは通常どおり表示されるかを確認してください。</li>
+<li>衣装を着せるMAの設定は先に済ませてください。このツールは、未設定の衣装をアバターへ着せる機能ではありません。</li>
+<li>「対象をチェック」で表示される対象メッシュ数と追加ボーン・Constraintの数は概算です。MA統合後に数が変わるため、アバターの負荷・Performance Rankへの影響はビルド後に確認してください。</li>
+<li>対象メッシュを後から追加・削除した場合は、解除して再適用してください。</li>
+</ul>
+<!-- /enhance:first-person-hide -->
 <div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
 
 </div>
