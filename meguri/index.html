@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>めぐり - VRChat写真ランダム壁紙 — Haya__ CREATOR'S GUIDE</title>
+<meta name="description" content="めぐりは、VRChatで撮った写真をWindowsの壁紙としてランダムに表示する常駐アプリです。導入手順と使い方。">
+<link rel="canonical" href="https://haya-shop.github.io/meguri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haya__ CREATOR'S GUIDE">
+<meta property="og:title" content="めぐり - VRChat写真ランダム壁紙 — Haya__ CREATOR'S GUIDE">
+<meta property="og:description" content="めぐりは、VRChatで撮った写真をWindowsの壁紙としてランダムに表示する常駐アプリです。導入手順と使い方。">
+<meta property="og:url" content="https://haya-shop.github.io/meguri/">
+<meta property="og:image" content="https://haya-shop.github.io/assets/og-meguri.jpg">
+<meta name="twitter:image" content="https://haya-shop.github.io/assets/og-meguri.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css?v=20261211">
+<script src="../search-index.js?v=20261211" defer></script>
+<script src="../app.js?v=20261211" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../">Haya__</a><span class="header-label">CREATOR'S GUIDE</span>
+    <button class="search-open" type="button" hidden>検索 <kbd>/</kbd></button><button class="theme-toggle" type="button">ダーク</button><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="../nurikasane/">ぬりかさね</a>
+      <a href="../mojideco/">MojiDeco Studio</a>
+      <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+<nav class="breadcrumbs" aria-label="パンくず"><a href="../">ドキュメント</a><span>/</span><span aria-current="page">めぐり - VRChat写真ランダム壁紙</span></nav><div class="doc-layout">
+
+  <aside class="toc" aria-label="このページの目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#about">概要</a></li>
+      <li><a href="#install">ダウンロードと導入</a></li>
+      <li><a href="#usage">使い方</a></li>
+      <li><a href="#tips">はじめのコツ</a></li>
+      <li><a href="#env">動作環境</a></li>
+      <li><a href="#files">設定とログの保存場所</a></li>
+      <li><a href="#trouble">トラブル</a></li>
+      <li><a href="#terms">利用規約</a></li>
+      <li><a href="#changelog">更新履歴</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc"><p class="eyebrow">WINDOWS APP / GUIDE</p>
+    <h1>めぐり - VRChat写真ランダム壁紙</h1>
+    <p class="lead">撮った写真が、デスクトップをめぐる。</p>
+    <p class="doc-logo"><img src="../assets/meguri-logo.webp" alt="めぐり ロゴ"></p>
+
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>価格</td><td>無料（ショップフォロワー100人ありがとう配布）</td></tr>
+      <tr><td>対応</td><td>Windows 11</td></tr>
+      <tr><td>配布形式</td><td>Microsoft Store</td></tr>
+    </table>
+    <p class="purchase"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PLV6QQ19R4B" target="_blank" rel="noopener">Microsoft Storeで入手する（無料）</a></p>
+
+    <h2 id="about">概要</h2>
+    <p>めぐりは、VRChatで撮った写真をWindowsの壁紙としてランダムに表示する常駐アプリです。
+    写真フォルダのサブフォルダ（YYYY-MM）の中まで読み取るため、Windows標準のスライドショーでは表示できない写真も候補に入ります。</p>
+    <ul>
+      <li>写真フォルダを自動で検出します。VRChatの設定ファイル（config.json）の保存先を読み取るため、保存先を変更していても追従します</li>
+      <li>新しく撮った写真は、自動で候補に入ります</li>
+      <li>ワールド名と撮影日時を、写真のメタデータ（XMP）から読み取って壁紙に表示します。表示位置は四隅と自由調整から選べます</li>
+      <li>マルチモニターに対応しています。全モニター同じ写真と、モニターごとに違う写真を選べます。縦置きモニターには縦写真を優先して配ります</li>
+      <li>見たくない写真は「この写真を除外」で今後表示しません。お気に入りだけを表示することもできます</li>
+      <li>変更間隔は手動のみ／15分／30分／1時間から選べます。ロック解除やスリープ復帰でも切り替わります</li>
+      <li>常駐時のメモリ使用量は約2MBです</li>
+      <li>元の写真ファイルは変更しません。表示用の画像を別に生成して壁紙に設定します</li>
+      <li>写真や設定を外部へ送信しません。ネットワーク通信を行いません</li>
+    </ul>
+
+    <h2 id="install">ダウンロードと導入</h2>
+    <p>本体はMicrosoft Storeで配布しています。BOOTHの商品ページのダウンロードファイルには本体は入っておらず、Microsoft Storeのページへのショートカットと案内テキストだけが入っています。
+    リンクを踏むだけでよい場合は、BOOTHでダウンロードせず、下の手順で直接インストールできます。</p>
+    <ol>
+      <li><a href="https://apps.microsoft.com/detail/9PLV6QQ19R4B" target="_blank" rel="noopener">Microsoft Storeのページ</a>を開きます</li>
+      <li>「入手」または「インストール」をクリックします</li>
+      <li>インストールが終わったら、スタートメニューから「めぐり」を起動します</li>
+      <li>タスクトレイにアイコンが表示され、写真が見つかれば壁紙が1回変わります</li>
+    </ol>
+    <div class="note">
+      <p>Microsoft Store版はMicrosoftの審査と署名を通っているため、インストール時にWindowsの警告は表示されません。更新もStoreから自動で届きます。</p>
+    </div>
+
+    <h2 id="usage">使い方</h2>
+    <h3>トレイメニュー</h3>
+    <p>起動すると、タスクトレイにアイコンが表示されます。アイコンをダブルクリックすると次の写真に切り替わり、右クリックでメニューが開きます。</p>
+    <ul>
+      <li><strong>次の写真</strong> — 壁紙を次の写真に切り替えます</li>
+      <li><strong>お気に入りに追加／お気に入りから外す</strong> — 表示中の写真をお気に入りに登録します</li>
+      <li><strong>この写真を除外</strong> — 表示中の写真を今後表示しなくなります。除外した写真は、メニューからまとめて解除できます</li>
+      <li><strong>一時停止／再開</strong> — 壁紙の自動変更を止めたり、再開したりします</li>
+      <li><strong>変更間隔</strong> — 手動のみ／15分／30分／1時間から選びます</li>
+      <li><strong>写真フォルダを開く／写真フォルダを変更…</strong> — 候補写真のフォルダを確認したり、手動で指定したりできます。自動検出に戻すこともできます</li>
+      <li><strong>Windows起動時に自動起動</strong> — Windowsの起動時に自動で開始する設定を有効にできます</li>
+    </ul>
+    <h3>設定画面</h3>
+    <p>トレイメニューの「設定…」から設定画面を開きます。設定は変更した時点で保存され、すぐに反映されます。保存ボタンはありません。</p>
+    <ul>
+      <li>モニターごとに、現在表示中の写真を確認できます。お気に入りと除外は、表示中の写真に対してその場で操作できます</li>
+      <li>「横長の写真のみ」、お気に入りのみ表示、期間フィルタ（直近1〜12ヶ月）で候補を絞れます</li>
+      <li>キャプション（ワールド名と撮影日時）の表示位置は、四隅のプリセットと自由調整から選べます。文字の大きさと背景の濃さも調整できます</li>
+      <li>マルチモニターでは、全モニター同じ写真と、モニターごとに違う写真を選べます。サブモニターへのキャプション表示も切り替えられます</li>
+      <li>壁紙の明るさを調整できます</li>
+    </ul>
+
+    <h2 id="tips">はじめのコツ</h2>
+    <p>写真フォルダの中身がそのまま候補に入るため、最初はテスト撮影や見たくない写真も表示される場合があります。次の設定で候補を絞れます。</p>
+    <ul>
+      <li>壁紙にしたくない写真が出たら、トレイメニューの「この写真を除外」を選んでください。その写真は今後表示されません</li>
+      <li>古い写真を出したくない場合は、設定画面の期間フィルタで直近1〜12ヶ月の写真だけに絞れます</li>
+      <li>気に入った写真を「お気に入りに追加」して「お気に入りのみ表示」をオンにすると、選んだ写真だけが表示されます</li>
+    </ul>
+
+    <h2 id="env">動作環境</h2>
+    <table>
+      <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+      <tr><td>対応OS</td><td>Windows 11（Windows 10は未検証のため、サポート対象外です）</td></tr>
+      <tr><td>対象の写真</td><td>VRChatで撮影した写真（PNG／JPEG）。長辺が1024px未満の写真は候補から外れます</td></tr>
+    </table>
+
+    <h2 id="files">設定とログの保存場所</h2>
+    <ul>
+      <li>設定は <code>%LOCALAPPDATA%\Meguri\settings.json</code> に保存されます</li>
+      <li>動作ログは <code>%LOCALAPPDATA%\Meguri\meguri.log</code> に保存されます</li>
+      <li>壁紙表示用に生成した画像は <code>%LOCALAPPDATA%\Meguri\</code> に書き出され、古い生成ファイルは自動で削除されます</li>
+    </ul>
+    <p>元の写真ファイルは読み取るだけで、変更や削除はしません。</p>
+
+    <h2 id="trouble">トラブル</h2>
+    <h3>壁紙が変わらない</h3>
+    <p>候補になる写真が見つからない場合、壁紙は変更されず、トレイに常駐したまま待機します。
+    写真フォルダに、長辺1024px以上の横長写真（PNG／JPEG）があるか確認してください。
+    「横長の写真のみ」がオンの間は、縦写真と正方形の写真は候補に入りません。</p>
+    <h3>写真フォルダが見つからない</h3>
+    <p>めぐりは、VRChatの設定ファイル（config.json）の保存先を読み取り、見つからない場合は <code>Pictures\VRChat</code> を使います。
+    写真を別の場所に保存している場合は、設定画面からフォルダを手動で指定してください。</p>
+    <h3>ワールド名が表示されない</h3>
+    <p>写真のメタデータ（XMP）がない場合は、ワールド名を表示できません。日付だけを表示するか、何も表示しません。
+    非公開ワールドで撮った写真には、ワールド名が記録されません。</p>
+    <h3>見たくない写真が出る</h3>
+    <p>トレイメニューの「この写真を除外」を選ぶと、その写真は今後表示されません。
+    期間フィルタやお気に入りのみ表示で候補を絞る方法は、<a href="#tips">はじめのコツ</a>をご覧ください。</p>
+    <h3>うまく動かない時は？</h3>
+    <p>BOOTHのメッセージからお問い合わせください。問題が起きた場合は、<code>%LOCALAPPDATA%\Meguri\meguri.log</code> の内容を送ってもらえると助かります。</p>
+
+    <h2 id="terms">利用規約</h2>
+    <h3>できること</h3>
+    <p>壁紙として表示した写真の公開や、画面キャプチャの利用は自由です。クレジット表記は任意です（歓迎します）。</p>
+    <h3>禁止事項</h3>
+    <p>本アプリ自体の再配布、転売、リバースエンジニアリングは禁止します。</p>
+    <ul>
+      <li>本アプリはVRChat公式の製品ではありません</li>
+      <li>本アプリの使用により生じた損害について、制作者は責任を負いません</li>
+      <li>VRChat／Windows等のアップデートにより、将来動作しなくなる場合があります</li>
+    </ul>
+
+    <h2 id="changelog">更新履歴</h2>
+    <ul>
+      <li>v1.0.0（2026-12-17）：公開</li>
+    </ul>
+
+<div class="doc-end"><p>ほかのツールも見てみませんか？</p><a href="../">ドキュメントトップへ</a><a href="#main">ページの先頭へ</a></div>  </article>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Haya__</div>
+  <div class="links">
+    <a href="../">ドキュメントトップ</a>
+    <a href="https://haya-shop.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+    <a href="https://x.com/Haya__shop" target="_blank" rel="noopener">X（ショップ）</a>
+  </div>
+  <p>© 2026 Haya__</p>
+</footer>
+
+<dialog class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">ドキュメントを検索</h2><button class="search-close" type="button">閉じる</button></div><label for="search-input">製品名・機能・導入手順を検索</label><input id="search-input" type="search" placeholder="例：フォント、VCC、商用利用" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-hint">Esc で閉じる · Tab で検索結果を移動</p></dialog>
+</body>
+</html>
