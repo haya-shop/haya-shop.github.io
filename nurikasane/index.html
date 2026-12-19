@@ -16,9 +16,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon-512.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
-<script src="../search-index.js" defer></script>
-<script src="../app.js" defer></script>
+<link rel="stylesheet" href="../style.css?v=20261211">
+<script src="../search-index.js?v=20261211" defer></script>
+<script src="../app.js?v=20261211" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -67,6 +67,7 @@
       <li><strong>3D直接ペイント</strong> — モデルを見ながら、その場に塗れます</li>
       <li><strong>UVキャンバスペイント</strong> — 従来どおりUV上で塗ることもできます</li>
       <li><strong>グラデーション生成</strong> — 直線／放射状／3D方向／3D球状の4方式、多点ストップ対応</li>
+      <li><strong>ぼかしブラシ</strong> — マスクの境界を柔らかくできます（UV・3D両対応）</li>
       <li><strong>UV境界補正</strong> — 出力時に境界を補正して、ミップマップによる継ぎ目のにじみを防ぎます</li>
       <li><strong>プレビュー</strong> — 確定前に結果を確認でき、二重適用の心配がありません</li>
     </ul>
@@ -88,7 +89,10 @@
       <li>Unityでプロジェクトを開くと、ツールが使えるようになります</li>
     </ol>
     <div class="note">
-      <p>更新はVCC / ALCOMから行えます。ZIPを取り直す必要はありません。</p>
+      <p>更新はVCC / ALCOMから行えます。ZIPを取り直す必要はありません。
+      本ツールは、更新確認のため、起動時にVPM索引（公開JSON）を1回だけ読み取ります。
+      新しいバージョンがある場合は、ツール内にその旨が表示されます。
+      マスクや作業中のデータは送信されません。通信できない環境では、表示なしでそのまま使えます。</p>
     </div>
 
     <h2 id="usage">使い方</h2>
@@ -108,6 +112,13 @@
       <li><strong>UVキャンバスペイント</strong> — UV上で塗る従来の方法です。島を選んで一括で塗ることもできます</li>
       <li><strong>グラデーション生成</strong> — 直線／放射状／3D方向／3D球状の4方式。ストップは最大16点まで置けます</li>
       <li><strong>色抽出マスク</strong> — 元のテクスチャの色から、そのままマスクを作れます</li>
+      <li><strong>ぼかしブラシ</strong> — 境界をなぞると柔らかくなります。強さで効きを調整できます</li>
+    </ul>
+    <h3>ショートカット</h3>
+    <ul>
+      <li><code>B</code> ペン／<code>E</code> 消しゴム／<code>G</code> グラデーション／<code>H</code> ぼかし</li>
+      <li><code>[</code> <code>]</code> または Alt+ホイールでブラシサイズ変更</li>
+      <li>描画中に <code>Esc</code> を押すと、そのストロークだけを破棄します</li>
     </ul>
     <div class="note">
       <p>マスクの端に出る白い縁は、UV境界補正が自動で抑えます。確定前にプレビューで結果を確認でき、二重適用の心配はありません。</p>
